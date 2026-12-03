@@ -78,3 +78,12 @@ volumes:
   pgdata:
   subidas:
   copias:
+
+# Subred fija en 10.x (norma del homelab): los rangos por defecto estan agotados y una
+# red que cogio 192.168.0.0/20 tiro todas las webs. nginx-proxy entra por el nombre
+# (merceria-confeccionesanamari_default), asi que la subred puede cambiar sin tocarlo.
+# 'trust proxy' de la API (uniquelocal) ya incluye 10.0.0.0/8.
+networks:
+  default:
+    ipam:
+      config: [{subnet: 10.95.0.0/24}]
